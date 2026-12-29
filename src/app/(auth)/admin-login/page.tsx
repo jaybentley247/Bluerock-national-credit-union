@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useAuth } from "@/context/auth-context";
 import api from "@/lib/api";
 import PasswordInput from "@/components/ui/PasswordInput";
+import Logo from "@/components/layout/Logo";
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +37,7 @@ export default function AdminLoginPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center">
-            <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-56 w-auto object-contain" />
+            <Logo className="w-72 h-auto" />
           </div>
           <h1 className="text-2xl font-bold text-white">Administrator Portal</h1>
           <p className="text-slate-400 text-sm mt-1">BLUEROCK NATIONAL CREDIT UNION — Authorized Staff Access Only</p>

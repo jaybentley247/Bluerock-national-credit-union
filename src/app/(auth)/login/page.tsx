@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import Link from "next/link";
 import MarketingHeader from "@/components/layout/MarketingHeader";
 import PasswordInput from "@/components/ui/PasswordInput";
+import Logo from "@/components/layout/Logo";
 
 export default function LoginPage() {
   const [accountNumber, setAccountNumber] = useState("");
@@ -68,7 +69,7 @@ export default function LoginPage() {
         <div className="max-w-md w-full space-y-5 bg-white p-6 sm:p-8 rounded-xl shadow-lg">
           <div className="text-center">
             <div className="flex justify-center">
-              <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-40 w-auto object-contain" />
+              <Logo className="w-72 h-auto" />
             </div>
             <p className="mt-2 text-sm text-gray-600">
               {step === "credentials" ? "Welcome back — sign in securely with your account number" : "Almost there — enter the verification code we just emailed you"}

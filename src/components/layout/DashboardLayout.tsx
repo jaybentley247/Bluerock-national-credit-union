@@ -28,6 +28,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ChatWidget from "./ChatWidget";
 import GoogleTranslate from "./GoogleTranslate";
+import Logo from "@/components/layout/Logo";
 
 type NavChild = { name: string; href: string };
 type NavItem = {
@@ -136,7 +137,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <header className="bg-white border-b border-gray-200 shadow-sm shrink-0 z-40">
         <div className="flex items-center gap-2 px-4 lg:px-8 py-3">
           <a href="/dashboard" className="flex items-center gap-2 shrink-0" title="Reload dashboard">
-            <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-14 w-auto object-contain" />
+            <Logo className="w-48 h-auto" />
           </a>
 
           <div className="ml-auto flex items-center gap-3">

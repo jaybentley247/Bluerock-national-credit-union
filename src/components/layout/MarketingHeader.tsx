@@ -6,6 +6,7 @@ import { Menu, X, ArrowRight, ShieldCheck, Phone, MapPin } from 'lucide-react';
 import React from 'react';
 import { useAuth } from '@/context/auth-context';
 import GoogleTranslate from './GoogleTranslate';
+import Logo from "@/components/layout/Logo";
 
 const LINKS = [
   { href: '/solutions', label: 'Solutions' },
@@ -50,7 +51,7 @@ export default function MarketingHeader() {
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24">
           <Link href="/" className="flex items-center shrink-0 h-full py-1">
-            <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-full w-auto object-contain" />
+            <Logo className="h-9 sm:h-12 lg:h-14 w-auto" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-10">
@@ -83,7 +84,7 @@ export default function MarketingHeader() {
             </button>
             <Link
               href={user ? '/dashboard' : '/login'}
-              className="hidden sm:inline-flex items-center gap-2 border border-gray-900 px-5 py-2.5 text-sm font-semibold tracking-wide text-gray-900 hover:bg-gray-900 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 border px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white"
             >
               {user ? 'Dashboard' : 'Sign In'}
               <ArrowRight className="h-3.5 w-3.5" />

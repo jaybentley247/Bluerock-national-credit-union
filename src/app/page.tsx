@@ -15,13 +15,12 @@ import {
   Star,
   Quote,
 } from "lucide-react";
-import MarketingHeader from "@/components/layout/MarketingHeader";
+import HomeHero from "@/components/layout/HomeHero";
 import MarketingFooter from "@/components/layout/MarketingFooter";
+import TechLoader from "@/components/layout/TechLoader";
 
 export default function LandingPage() {
   const [isLoading, setIsLoading] = React.useState(true);
-  const [fadeOut, setFadeOut] = React.useState(false);
-  const [heroSlide, setHeroSlide] = React.useState(0);
   const [activeSolution, setActiveSolution] = React.useState(0);
   const [showAllTestimonials, setShowAllTestimonials] = React.useState(false);
 
@@ -105,265 +104,25 @@ export default function LandingPage() {
     },
   ];
 
-  const HERO_SLIDES = [
-    {
-      src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop",
-      alt: "City financial district",
-    },
-  ];
-
   useEffect(() => {
     if (sessionStorage.getItem('cbl_splash')) {
       setIsLoading(false);
       return;
     }
-    sessionStorage.setItem('cbl_splash', '1');
-    const fadeTimer = setTimeout(() => setFadeOut(true), 3600);
-    const hideTimer = setTimeout(() => setIsLoading(false), 4300);
-    return () => { clearTimeout(fadeTimer); clearTimeout(hideTimer); };
   }, []);
+
+  const finishLoading = () => {
+    sessionStorage.setItem('cbl_splash', '1');
+    setIsLoading(false);
+  };
 
   return (
     <>
-      {/* ── Shimmer Loading Screen ─────────────────────────────────────────── */}
-      {isLoading && (
-        <div style={{
-          position: "fixed", inset: 0, zIndex: 9999,
-          background: "#ffffff",
-          display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-          overflow: "hidden",
-          opacity: fadeOut ? 0 : 1,
-          transition: "opacity 0.85s cubic-bezier(0.4,0,0.2,1)",
-          pointerEvents: "none",
-        }}>
-          <style>{`
-            @keyframes cbl-shimmer {
-              0%   { transform: translateX(-160%) skewX(-20deg); }
-              100% { transform: translateX(360%)  skewX(-20deg); }
-            }
-            @keyframes cbl-fill {
-              0%   { width: 0%;  }
-              40%  { width: 45%; }
-              70%  { width: 72%; }
-              90%  { width: 90%; }
-              100% { width: 100%; }
-            }
-            @keyframes cbl-bar-shine {
-              0%   { left: -80%; }
-              100% { left: 180%; }
-            }
-            @keyframes cbl-in    {
-              from { opacity:0; transform: translateY(14px); }
-              to   { opacity:1; transform: translateY(0);    }
-            }
-            @keyframes cbl-logo-in {
-              0%   { opacity:0; transform: scale(.7) translateY(10px); }
-              100% { opacity:1; transform: scale(1) translateY(0); }
-            }
-            @keyframes cbl-logo-pulse {
-              0%, 100% { transform: scale(1);     filter: drop-shadow(0 0 0 rgba(14,61,170,0)); }
-              50%      { transform: scale(1.045); filter: drop-shadow(0 10px 24px rgba(14,61,170,.28)); }
-            }
-            @keyframes cbl-ring-spin {
-              from { transform: rotate(0deg); }
-              to   { transform: rotate(360deg); }
-            }
-            @media (max-width: 480px) {
-              .cbl-ring { width:230px !important; height:230px !important; }
-              .cbl-logo-img { width:170px !important; height:auto !important; }
-              .cbl-progress { width:180px !important; }
-            }
-          `}</style>
+      {isLoading && <TechLoader onDone={finishLoading} />}
 
-          {/* Background glow */}
-          <div style={{position:"absolute",top:"-15%",left:"-10%",width:"55%",height:"55%",borderRadius:"50%",background:"radial-gradient(circle,rgba(14,61,170,.05) 0%,transparent 70%)",filter:"blur(70px)"}}/>
-
-          {/* ── Logo cluster ── */}
-          <div className="cbl-ring" style={{
-            position:"relative",width:320,height:320,
-            display:"flex",alignItems:"center",justifyContent:"center",
-            animation:"cbl-logo-in .9s cubic-bezier(.34,1.56,.64,1) both",
-          }}>
-            {/* Rolling ring */}
-            <div style={{
-              position:"absolute",inset:0,borderRadius:"50%",
-              border:"3px solid rgba(14,61,170,.12)",
-              borderTopColor:"#0E3DAA",
-              animation:"cbl-ring-spin 1.6s linear infinite",
-            }}/>
-            <div style={{position:"relative",textAlign:"center",overflow:"hidden"}}>
-              <img
-                src="/blue.png"
-                alt="BLUEROCK NATIONAL CREDIT UNION"
-                className="cbl-logo-img"
-                style={{width:240,height:"auto",objectFit:"contain",margin:"0 auto",display:"block",animation:"cbl-logo-pulse 2.6s ease-in-out 1s infinite"}}
-              />
-              {/* Shimmer sweep across the logo */}
-              <div style={{
-                position:"absolute",top:0,bottom:0,width:"45%",
-                background:"linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent)",
-                animation:"cbl-shimmer 2.8s ease-in-out infinite",
-                left:0,mixBlendMode:"overlay",
-              }}/>
-            </div>
-          </div>
-
-          {/* Thin divider */}
-          <div style={{
-            margin:"20px auto 0",width:52,height:1,
-            background:"linear-gradient(90deg,transparent,rgba(14,61,170,.5),transparent)",
-            animation:"cbl-in .8s ease .4s both",
-          }}/>
-
-          {/* Tagline */}
-          <p style={{
-            margin:"10px 0 0",color:"rgba(14,61,170,.45)",
-            fontSize:13,letterSpacing:".06em",fontFamily:"system-ui",
-            animation:"cbl-in .8s ease .7s both",
-          }}>
-            Your financial future, built together
-          </p>
-
-          {/* Progress bar */}
-          <div className="cbl-progress" style={{
-            position:"absolute",bottom:44,left:"50%",transform:"translateX(-50%)",
-            width:230,
-          }}>
-            <div style={{display:"flex",justifyContent:"center",alignItems:"center",marginBottom:7}}>
-              <span style={{color:"rgba(0,0,0,.3)",fontSize:9,letterSpacing:".15em",fontFamily:"system-ui"}}>LOADING</span>
-            </div>
-            <div style={{height:2,background:"rgba(0,0,0,.08)",borderRadius:2,overflow:"hidden",position:"relative"}}>
-              {/* Fill */}
-              <div style={{
-                position:"absolute",inset:0,
-                background:"linear-gradient(90deg,#0E3DAA,#3B82F6,#93C5FD)",
-                animation:"cbl-fill 3.1s cubic-bezier(.25,.46,.45,.94) forwards",
-                borderRadius:2,
-              }}/>
-              {/* Bar shimmer */}
-              <div style={{
-                position:"absolute",top:0,bottom:0,width:"35%",
-                background:"linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)",
-                animation:"cbl-bar-shine 1.4s ease-in-out infinite",
-                left:0,zIndex:1,
-              }}/>
-            </div>
-          </div>
-
-        </div>
-      )}
-      {/* ── End Loading Screen ──────────────────────────────────────────────── */}
 
     <div className="min-h-screen bg-white font-sans text-gray-900">
-      <MarketingHeader />
-
-      {/* Hero Section — split screen: copy panel + rotating image panel */}
-      <section id="hero" className="relative overflow-hidden">
-        <style>{`
-          @keyframes hero-kb {
-            0%   { transform: scale(1.04); }
-            100% { transform: scale(1.12); }
-          }
-          @keyframes hero-kb-alt {
-            0%   { transform: scale(1.04) translateX(0%); }
-            100% { transform: scale(1.12) translateX(-1.5%); }
-          }
-          @keyframes shape-blink {
-            0%, 100% { opacity: 0; }
-            20%, 80%  { opacity: 0.5; }
-            50%       { opacity: 0.15; }
-          }
-        `}</style>
-
-        <div className="relative h-[640px] sm:h-[600px] lg:h-[680px] w-full">
-          {/* Rotating full-bleed slides */}
-          {HERO_SLIDES.map((slide, i) => (
-            <div
-              key={i}
-              className="absolute inset-0"
-              style={{
-                opacity: heroSlide === i ? 1 : 0,
-                transition: "opacity 1.2s cubic-bezier(0.4,0,0.2,1)",
-                zIndex: heroSlide === i ? 1 : 0,
-              }}
-            >
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                className="w-full h-full object-cover"
-                style={{
-                  animation: heroSlide === i ? `${i % 2 === 0 ? "hero-kb" : "hero-kb-alt"} 6s ease-in-out forwards` : "none",
-                }}
-              />
-            </div>
-          ))}
-
-          {/* Gradient overlays for text contrast */}
-          <div className="absolute inset-0 bg-black/55 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
-
-          {/* Decorative shape — blinks in on page load */}
-          <img
-            src="/shape-3.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-10 -right-10 w-64 sm:w-80 lg:w-96 z-10"
-            style={{ animation: "shape-blink 3.2s ease-in-out 1" }}
-          />
-
-          {/* Copy — headline anchored left, supporting content anchored right */}
-          <div className="absolute inset-0 z-20 flex items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-                {/* Headline — left */}
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-6xl font-semibold text-white leading-tight max-w-xl text-left">
-                  Wealth management that puts your goals first.{" "}
-                  <span className="text-red-400">Real results, member after member.</span>
-                </h1>
-
-                {/* Supporting copy, CTAs, stats — right */}
-                <div className="max-w-2xl lg:ml-auto space-y-5 sm:space-y-6 text-right">
-                  <p className="text-sm sm:text-base lg:text-lg text-gray-200 leading-relaxed">
-                    Personal guidance and steady support at every stage of your financial life — from opening your first account to planning what you'll eventually pass on.
-                  </p>
-
-                  <div className="flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-3">
-                    <Link
-                      href="/loan"
-                      className="bg-[#0E3DAA] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap hover:bg-red-900 transition-all flex items-center gap-2 shadow-lg shadow-black/30"
-                    >
-                      Apply for a Loan Today
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className="border-2 border-white/40 text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap hover:border-white hover:bg-white/10 transition-all"
-                    >
-                      Speak With an Advisor
-                    </Link>
-                  </div>
-
-                  {/* Trust stats */}
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 sm:pt-8 border-t border-white/20">
-                    <div>
-                      <p className="text-lg sm:text-xl lg:text-2xl font-bold text-white">45+</p>
-                      <p className="text-[10px] sm:text-xs text-gray-300 font-medium">Years Serving Our Members</p>
-                    </div>
-                    <div>
-                      <p className="text-lg sm:text-xl lg:text-2xl font-bold text-white">24/7</p>
-                      <p className="text-[10px] sm:text-xs text-gray-300 font-medium">Digital Access, Day or Night</p>
-                    </div>
-                    <div>
-                      <p className="text-lg sm:text-xl lg:text-2xl font-bold text-white">Bank-Grade</p>
-                      <p className="text-[10px] sm:text-xs text-gray-300 font-medium">Encryption &amp; Continuous Monitoring</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Features Section */}
       <section id="why-us" className="py-20 bg-gray-50">

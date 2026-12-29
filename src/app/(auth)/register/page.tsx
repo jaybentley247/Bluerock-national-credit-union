@@ -4,6 +4,7 @@ import { useRef, useLayoutEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import MarketingHeader from "@/components/layout/MarketingHeader";
+import Logo from "@/components/layout/Logo";
 
 const SCROLL_KEY = "tc_scroll";
 
@@ -38,7 +39,7 @@ export default function RegisterTermsPage() {
 
             {/* Logo */}
             <div className="mb-6">
-              <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-40 w-auto object-contain" />
+              <Logo className="w-72 h-auto" />
             </div>
 
             <h2 className="text-2xl font-bold text-gray-800 self-start mb-4">Enroll a new Account</h2>

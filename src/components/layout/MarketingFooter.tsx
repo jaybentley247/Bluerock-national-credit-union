@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import Logo from "@/components/layout/Logo";
 
 export default function MarketingFooter() {
   return (
@@ -25,7 +26,7 @@ export default function MarketingFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <div className="lg:col-span-1 space-y-5">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/blue.png" alt="BLUEROCK NATIONAL CREDIT UNION" className="h-14 w-auto object-contain bg-white rounded p-1" />
+            <Logo light className="h-12 w-auto" />
             <span className="font-display text-base font-semibold text-white">BLUEROCK NATIONAL</span>
           </Link>
           <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
