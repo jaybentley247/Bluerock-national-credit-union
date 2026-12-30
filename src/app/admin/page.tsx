@@ -16,6 +16,19 @@ import {
 
 // ── Interfaces ──────────────────────────────────────────────────────────────
 
+const FUND_SCOPE_OPTIONS = [
+  { value: "local", label: "Local Transfer" },
+  { value: "international", label: "International Transfer" },
+  { value: "interbank", label: "Interbank Transfer" },
+  { value: "swift", label: "SWIFT Transfer" },
+  { value: "cash_deposit", label: "Cash Deposit" },
+  { value: "cash_withdrawal", label: "Cash Withdrawal" },
+  { value: "atm_deposit", label: "ATM Deposit" },
+  { value: "atm_withdrawal", label: "ATM Withdrawal" },
+  { value: "check_deposit", label: "Check Deposit" },
+  { value: "cashiers_check", label: "Cashier's Check" },
+];
+
 interface Account { id: string; account_number: string; account_type: string; balance: number; currency: string; }
 interface AdminUser { id: string; email: string; full_name?: string | null; phone?: string | null; date_of_birth?: string | null; address?: string | null; city?: string | null; state?: string | null; country?: string | null; zip_code?: string | null; is_active: boolean; is_approved: boolean; is_admin: boolean; transaction_limit: number | null; transfer_paused: boolean; transfer_pause_reason: string | null; is_deactivated: boolean; deactivated_reason: string | null; otp_enabled: boolean; created_at: string; account_count: number; total_balance: number; accounts: Account[]; }
 interface AdminTransaction { id: string; amount: number; description: string | null; reference: string | null; status: string; timestamp: string; sender_account_number: string | null; receiver_account_number: string | null; }
@@ -1237,12 +1250,11 @@ export default function AdminPage() {
               <div className="bg-slate-800 border border-slate-700 rounded-xl flex items-center overflow-hidden focus-within:border-red-500">
                 <select
                   value={fundTransferScope} onChange={(e) => setFundTransferScope(e.target.value)}
-                  className="flex-1 bg-transparent text-white px-4 py-4 text-sm outline-none"
+                  className="flex-1 bg-transparent text-white px-4 py-4 text-sm outline-none [color-scheme:dark]"
                 >
-                  <option value="local">Local Transfer</option>
-                  <option value="international">International Transfer</option>
-                  <option value="interbank">Interbank Transfer</option>
-                  <option value="swift">SWIFT Transfer</option>
+                  {FUND_SCOPE_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value} className="bg-slate-800 text-white">{o.label}</option>
+                  ))}
                 </select>
                 <span className="text-slate-400 text-sm pr-4 shrink-0">Scope</span>
               </div>
@@ -1944,11 +1956,10 @@ export default function AdminPage() {
             <div>
               <label className="block text-sm font-semibold text-slate-300 mb-2">Transfer Scope</label>
               <div className="bg-slate-800 border border-slate-700 rounded-xl flex items-center overflow-hidden focus-within:border-red-500">
-                <select value={fundTransferScope} onChange={(e) => setFundTransferScope(e.target.value)} className="flex-1 bg-transparent text-white px-4 py-4 text-sm outline-none">
-                  <option value="local">Local Transfer</option>
-                  <option value="international">International Transfer</option>
-                  <option value="interbank">Interbank Transfer</option>
-                  <option value="swift">SWIFT Transfer</option>
+                <select value={fundTransferScope} onChange={(e) => setFundTransferScope(e.target.value)} className="flex-1 bg-transparent text-white px-4 py-4 text-sm outline-none [color-scheme:dark]">
+                  {FUND_SCOPE_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value} className="bg-slate-800 text-white">{o.label}</option>
+                  ))}
                 </select>
                 <span className="text-slate-400 text-sm pr-4 shrink-0">Scope</span>
               </div>
