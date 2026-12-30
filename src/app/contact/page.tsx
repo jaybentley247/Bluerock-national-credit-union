@@ -46,7 +46,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-4">
                     <Phone className="h-6 w-6 text-red-700 mt-1" />
                     <div>
-                      <p className="font-semibold">Phone</p>
+                      <p className="font-semibold">Phone · US Member Support</p>
                       <p>+1 (859) 868-6917</p>
                     </div>
                   </div>

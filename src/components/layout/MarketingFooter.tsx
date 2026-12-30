@@ -57,9 +57,9 @@ export default function MarketingFooter() {
         <div className="space-y-4">
           <h5 className="text-xs font-bold uppercase tracking-widest text-slate-500">Reach Us</h5>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 shrink-0 text-slate-500" /> +1 (859) 868-6917</li>
             <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5 shrink-0 text-slate-500" /> info@bluerocknational.com</li>
             <li className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-slate-500" /> George Town, Cayman Islands</li>
+            <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5 shrink-0 text-slate-500" /> US Member Support: +1 (859) 868-6917</li>
           </ul>
         </div>
       </div>
