@@ -140,7 +140,7 @@ export default function TransferPage() {
         description: fullDescription,
         transfer_scope: transferScope,
       });
-      setSuccessRef(r.data?.reference ?? "RCB-TRANSFER");
+      setSuccessRef(r.data?.reference ?? "BR-TRANSFER");
     } catch (err: any) {
       const status = err.response?.status;
       const detail = err.response?.data?.detail || "Transfer failed. Please check the details and try again.";
@@ -266,7 +266,7 @@ export default function TransferPage() {
             <p className="text-white font-bold text-base">
               {step === 1
                 ? "Choose the type of transfer you'd like to make."
-                : `${TRANSFER_TYPES.find((t) => t.value === transferScope)?.label ?? "Transfer"} — from RCB.`}
+                : `${TRANSFER_TYPES.find((t) => t.value === transferScope)?.label ?? "Transfer"} — from BR.`}
             </p>
           </div>
 

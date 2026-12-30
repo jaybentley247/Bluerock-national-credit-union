@@ -1104,7 +1104,7 @@ export default function AdminPage() {
                   type="text"
                   value={editRef}
                   onChange={(e) => setEditRef(e.target.value)}
-                  placeholder="e.g. RCB/XXXXXXXX-0626"
+                  placeholder="e.g. BR/XXXXXXXX-0626"
                   className="w-full bg-slate-800 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:border-red-500 outline-none font-mono placeholder-slate-600"
                 />
               </div>

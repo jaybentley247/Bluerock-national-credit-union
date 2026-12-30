@@ -344,57 +344,57 @@ export default function DashboardPage() {
         </div>
 
         {/* ── Balance + transfer actions ───────────────────────────── */}
-        <div className="bg-white rounded-2xl p-6 sm:p-7 text-gray-900 relative overflow-hidden border border-gray-100 shadow-sm">
-          <div className="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-blue-50" />
-          <div className="absolute right-16 -bottom-8 w-32 h-32 rounded-full bg-blue-50/70" />
+        <div className="bg-linear-to-br from-[#0E3DAA] via-[#0a2a78] to-[#0a1440] rounded-2xl p-6 sm:p-7 text-white relative overflow-hidden border border-white/10 shadow-xl shadow-blue-950/40">
+          <div className="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-sky-400/15" />
+          <div className="absolute right-16 -bottom-8 w-32 h-32 rounded-full bg-sky-300/10" />
 
           {isLoading ? (
-            <div className="h-40 bg-gray-100 animate-pulse rounded-xl relative z-10" />
+            <div className="h-40 bg-white/10 animate-pulse rounded-xl relative z-10" />
           ) : (
             <div className="relative z-10">
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <p className="text-[#0E3DAA] text-xs uppercase tracking-wider mb-1 font-bold">Total Balance</p>
-                  <p className="text-2xl sm:text-4xl font-bold leading-tight text-gray-900">{fmtCurrency(totalBalance)}</p>
+                  <p className="text-sky-300 text-xs uppercase tracking-wider mb-1 font-bold">Total Balance</p>
+                  <p className="text-2xl sm:text-4xl font-bold leading-tight text-white">{fmtCurrency(totalBalance)}</p>
                 </div>
                 <div>
-                  <p className="text-[#0E3DAA] text-xs uppercase tracking-wider mb-1 font-bold">Current Balance</p>
-                  <p className="text-2xl sm:text-4xl font-bold leading-tight text-gray-900">{fmtCurrency(totalBalance + totalPending)}</p>
+                  <p className="text-sky-300 text-xs uppercase tracking-wider mb-1 font-bold">Current Balance</p>
+                  <p className="text-2xl sm:text-4xl font-bold leading-tight text-white">{fmtCurrency(totalBalance + totalPending)}</p>
                   {totalPending > 0 && (
-                    <span className="inline-block mt-1 text-[10px] font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-full">
+                    <span className="inline-block mt-1 text-[10px] font-semibold text-amber-300 bg-amber-400/15 px-1.5 py-0.5 rounded-full">
                       +{fmtCurrency(totalPending)} uncleared
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="h-px bg-gray-100 my-6" />
+              <div className="h-px bg-white/10 my-6" />
 
               <div className="grid grid-cols-2 gap-4 max-w-sm">
                 <Link href="/transfer" className="flex flex-col items-center gap-2 group">
-                  <div className="w-12 h-12 rounded-xl bg-[#0E3DAA] group-hover:bg-blue-800 flex items-center justify-center text-white transition">
+                  <div className="w-12 h-12 rounded-xl bg-white group-hover:bg-sky-100 flex items-center justify-center text-[#0E3DAA] shadow-lg shadow-black/20 transition">
                     <ArrowRightLeft className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-semibold text-gray-700 text-center">Transfer to Same Bank</span>
+                  <span className="text-xs font-semibold text-blue-100 text-center">Transfer to Same Bank</span>
                 </Link>
                 <Link href="/transfer" className="flex flex-col items-center gap-2 group">
-                  <div className="w-12 h-12 rounded-xl bg-red-600 group-hover:bg-red-700 flex items-center justify-center text-white transition">
+                  <div className="w-12 h-12 rounded-xl bg-sky-400 group-hover:bg-sky-300 flex items-center justify-center text-[#0a1440] shadow-lg shadow-black/20 transition">
                     <ArrowUpRight className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-semibold text-gray-700 text-center">Transfer to Other Banks</span>
+                  <span className="text-xs font-semibold text-blue-100 text-center">Transfer to Other Banks</span>
                 </Link>
               </div>
 
-              <div className="grid grid-cols-2 gap-6 mt-6 pt-5 border-t border-gray-100">
+              <div className="grid grid-cols-2 gap-6 mt-6 pt-5 border-t border-white/10">
                 <div>
-                  <p className="text-[#0E3DAA] text-xs uppercase tracking-wider mb-1 font-bold">Last Login</p>
-                  <p className="font-semibold text-sm text-gray-700">{lastLogin}</p>
+                  <p className="text-sky-300 text-xs uppercase tracking-wider mb-1 font-bold">Last Login</p>
+                  <p className="font-semibold text-sm text-blue-50">{lastLogin}</p>
                 </div>
                 <div>
-                  <p className="text-[#0E3DAA] text-xs uppercase tracking-wider mb-1 font-bold">Your IP address</p>
-                  <p className="font-bold text-gray-900">{user?.last_login_ip || "Unknown"}</p>
+                  <p className="text-sky-300 text-xs uppercase tracking-wider mb-1 font-bold">Your IP address</p>
+                  <p className="font-bold text-white">{user?.last_login_ip || "Unknown"}</p>
                   {user?.last_login_location && (
-                    <p className="text-gray-500 text-xs mt-0.5">{user.last_login_location}</p>
+                    <p className="text-blue-200/80 text-xs mt-0.5">{user.last_login_location}</p>
                   )}
                 </div>
               </div>
