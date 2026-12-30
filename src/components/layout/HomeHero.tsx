@@ -6,6 +6,7 @@ import { Poppins } from "next/font/google";
 import { ChevronDown, ChevronUp, ChevronsRight, HandCoins, Menu, MessageCircle, X } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import GoogleTranslate from "./GoogleTranslate";
+import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
@@ -97,6 +98,7 @@ export default function HomeHero() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <GoogleTranslate />
           <Link href={signIn.href} className="hidden rounded-full bg-[#0A5CF5] px-6 py-4 font-medium transition-colors hover:bg-[#0E3DAA] md:inline-block">
             {signIn.label}

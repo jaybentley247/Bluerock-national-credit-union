@@ -6,6 +6,7 @@ import { Menu, X, ArrowRight, ShieldCheck, Phone, MapPin } from 'lucide-react';
 import React from 'react';
 import { useAuth } from '@/context/auth-context';
 import GoogleTranslate from './GoogleTranslate';
+import ThemeToggle from './ThemeToggle';
 import Logo from "@/components/layout/Logo";
 
 const LINKS = [
@@ -72,6 +73,7 @@ export default function MarketingHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <div className="md:hidden">
               <GoogleTranslate />
             </div>

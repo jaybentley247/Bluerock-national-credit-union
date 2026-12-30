@@ -56,7 +56,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40">
+    <div data-surface="app" className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40">
       {open && (
         <div className="mb-3 w-[calc(100vw-2rem)] sm:w-96 h-[28rem] bg-[#10102a] border border-white/[0.1] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
           <div className="bg-[#0E3DAA] px-4 py-3 flex items-center justify-between shrink-0">

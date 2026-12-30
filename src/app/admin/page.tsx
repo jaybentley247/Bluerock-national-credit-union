@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/auth-context";
@@ -30,6 +31,7 @@ const FUND_SCOPE_OPTIONS = [
   { value: "debit_card_payment", label: "Debit Card Payment" },
 ];
 
+interface KycRow { user_id: string; status: "pending" | "approved" | "rejected"; submitted_at: string | null; }
 interface Account { id: string; account_number: string; account_type: string; balance: number; currency: string; }
 interface AdminUser { id: string; email: string; full_name?: string | null; phone?: string | null; date_of_birth?: string | null; address?: string | null; city?: string | null; state?: string | null; country?: string | null; zip_code?: string | null; is_active: boolean; is_approved: boolean; is_admin: boolean; transaction_limit: number | null; transfer_paused: boolean; transfer_pause_reason: string | null; is_deactivated: boolean; deactivated_reason: string | null; otp_enabled: boolean; created_at: string; account_count: number; total_balance: number; accounts: Account[]; }
 interface AdminTransaction { id: string; amount: number; description: string | null; reference: string | null; status: string; timestamp: string; sender_account_number: string | null; receiver_account_number: string | null; }
@@ -232,7 +234,8 @@ export default function AdminPage() {
   const [isSendingEmail, setIsSendingEmail] = useState(false);
 
   // KYC admin state
-  const [kycStatuses, setKycStatuses] = useState<Record<string, "pending" | "approved" | "rejected">>({});
+  const [kycRows, setKycRows] = useState<KycRow[]>([]);
+  const [kycBusy, setKycBusy] = useState<string | null>(null);
 
   // Support tickets state
   const [tickets, setTickets] = useState<SupportTicket[]>(MOCK_TICKETS);
@@ -744,10 +747,26 @@ export default function AdminPage() {
     } catch { setToast("Failed to save settings."); }
   };
 
-  const handleKycAction = (userId: string, action: "approved" | "rejected") => {
-    setKycStatuses((prev) => ({ ...prev, [userId]: action }));
-    setToast(`KYC ${action} for user.`);
+  const handleKycAction = async (userId: string, action: "approved" | "rejected") => {
+    setKycBusy(userId);
+    try {
+      await api.patch(`/kyc/admin/${userId}/review`, { status: action });
+      setKycRows((prev) => prev.map((r) => (r.user_id === userId ? { ...r, status: action } : r)));
+      setToast(`KYC ${action} for user.`);
+    } catch (error: any) {
+      setToast(`Error: ${error?.response?.data?.detail || "Failed to save the KYC decision."}`);
+    } finally {
+      setKycBusy(null);
+    }
   };
+
+  // Load the real submissions each time the KYC section is opened
+  useEffect(() => {
+    if (activeSection !== "kyc-admin") return;
+    api.get("/kyc/admin/all")
+      .then((r) => setKycRows(r.data))
+      .catch(() => setToast("Error: could not load KYC applications."));
+  }, [activeSection]);
 
   const handleTicketReply = (ticket: SupportTicket) => {
     if (!ticketReply.trim()) return;
@@ -1402,23 +1421,25 @@ export default function AdminPage() {
         <table className="w-full">
           <thead><tr className="border-b border-slate-700 bg-slate-900">{["User","Email","Account","Submitted","KYC Status","Actions"].map((h)=><th key={h} className="px-6 py-4 text-left text-xs font-semibold text-slate-300 uppercase tracking-wider">{h}</th>)}</tr></thead>
           <tbody>
-            {users.map((u) => {
-              const kycStatus = kycStatuses[u.id];
+            {kycRows.map((row) => {
+              const u = users.find((x) => x.id === row.user_id);
+              if (!u) return null;
+              const kycStatus = row.status;
               return (
                 <tr key={u.id} className="border-b border-slate-700 hover:bg-slate-700/50 transition">
                   <td className="px-6 py-4"><div className="flex items-center gap-3"><div className="w-8 h-8 bg-linear-to-br from-red-600 to-red-900 rounded-full flex items-center justify-center text-white font-bold text-xs">{(u.full_name?.[0]||u.email[0]).toUpperCase()}</div><p className="text-sm font-semibold text-white">{u.full_name||"User"}</p></div></td>
                   <td className="px-6 py-4 text-sm text-slate-300">{u.email}</td>
                   <td className="px-6 py-4 text-sm text-slate-400 font-mono">{u.accounts[0]?.account_number||"N/A"}</td>
-                  <td className="px-6 py-4 text-sm text-slate-400">{formatDate(u.created_at)}</td>
+                  <td className="px-6 py-4 text-sm text-slate-400">{row.submitted_at ? formatDate(row.submitted_at) : "—"}</td>
                   <td className="px-6 py-4">
                     {kycStatus === "approved" && <span className="px-2 py-1 bg-green-900 text-green-300 text-xs font-bold rounded-full">Approved</span>}
                     {kycStatus === "rejected" && <span className="px-2 py-1 bg-red-900 text-red-300 text-xs font-bold rounded-full">Rejected</span>}
-                    {!kycStatus && <span className="px-2 py-1 bg-yellow-900 text-yellow-300 text-xs font-bold rounded-full">Pending</span>}
+                    {kycStatus === "pending" && <span className="px-2 py-1 bg-yellow-900 text-yellow-300 text-xs font-bold rounded-full">Pending</span>}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex gap-2">
-                      <button onClick={()=>handleKycAction(u.id,"approved")} disabled={kycStatus==="approved"} className="flex items-center gap-1 bg-green-600 hover:bg-green-700 disabled:opacity-40 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><CheckCircle className="h-3 w-3" />Approve</button>
-                      <button onClick={()=>handleKycAction(u.id,"rejected")} disabled={kycStatus==="rejected"} className="flex items-center gap-1 bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><XCircle className="h-3 w-3" />Reject</button>
+                      <button onClick={()=>handleKycAction(u.id,"approved")} disabled={kycBusy===u.id || kycStatus==="approved"} className="flex items-center gap-1 bg-green-600 hover:bg-green-700 disabled:opacity-40 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><CheckCircle className="h-3 w-3" />Approve</button>
+                      <button onClick={()=>handleKycAction(u.id,"rejected")} disabled={kycBusy===u.id || kycStatus==="rejected"} className="flex items-center gap-1 bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><XCircle className="h-3 w-3" />Reject</button>
                     </div>
                   </td>
                 </tr>
@@ -1426,7 +1447,7 @@ export default function AdminPage() {
             })}
           </tbody>
         </table>
-        {users.length === 0 && <div className="text-center py-12"><p className="text-slate-400">No users found</p></div>}
+        {kycRows.length === 0 && <div className="text-center py-12"><p className="text-slate-400">No KYC applications submitted yet</p></div>}
       </div>
     </div>
   );
@@ -2522,7 +2543,7 @@ export default function AdminPage() {
   // ── Render ─────────────────────────────────────────────────────────────────
 
   if (loading) return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+    <div data-surface="app" className="min-h-screen bg-slate-900 flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
         <p className="text-slate-400 text-sm">Verifying access…</p>
@@ -2592,13 +2613,13 @@ export default function AdminPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-900 flex overflow-hidden">
+    <div data-surface="app" className="min-h-screen bg-slate-900 flex overflow-hidden">
 
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="fixed inset-0 bg-black/70" onClick={() => setSidebarOpen(false)} />
-          <div className="fixed inset-y-0 left-0 w-72 z-50 bg-slate-950 border-r border-slate-800 flex flex-col shadow-2xl">
+          <div data-keep className="fixed inset-y-0 left-0 w-72 z-50 bg-slate-950 border-r border-slate-800 flex flex-col shadow-2xl">
             {sidebarContent}
             <button onClick={() => setSidebarOpen(false)} className="absolute top-4 right-4 text-white/40 hover:text-white transition">
               <X className="h-5 w-5" />
@@ -2608,7 +2629,7 @@ export default function AdminPage() {
       )}
 
       {/* Desktop sidebar */}
-      <div className="hidden lg:flex w-72 bg-slate-950 border-r border-slate-800 flex-col overflow-y-auto shrink-0">
+      <div data-keep className="hidden lg:flex w-72 bg-slate-950 border-r border-slate-800 flex-col overflow-y-auto shrink-0">
         {sidebarContent}
       </div>
 
@@ -2621,6 +2642,7 @@ export default function AdminPage() {
           </button>
           <span className="font-bold text-white flex-1 text-sm">Admin Panel</span>
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <div className="w-8 h-8 bg-[#0E3DAA] rounded-full flex items-center justify-center shrink-0"><User className="h-4 w-4 text-white" /></div>
           </div>
         </div>
@@ -2633,6 +2655,7 @@ export default function AdminPage() {
             <span className="text-slate-400">CAD <span className="text-white font-semibold ml-1">1.38302</span> <span className="text-green-400">+0.1%</span></span>
           </div>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <div className="w-8 h-8 bg-[#0E3DAA] rounded-full flex items-center justify-center"><User className="h-4 w-4 text-white" /></div>
             <div className="text-right"><p className="text-sm font-semibold text-white">{user?.full_name || user?.email || "Administrator"}</p><p className="text-xs text-slate-400">BANK MANAGER</p></div>
           </div>

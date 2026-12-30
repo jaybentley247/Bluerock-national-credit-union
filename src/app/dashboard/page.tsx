@@ -83,6 +83,7 @@ const ALL_ACCOUNT_TYPES = ["Checking", "Savings", "Non-Resident Account", "Offsh
 export default function DashboardPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const [kycStatus, setKycStatus] = useState("unverified");
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [cards, setCards] = useState<VirtualCard[]>([]);
   const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
@@ -166,6 +167,9 @@ export default function DashboardPage() {
           });
           setTransactionsByAccount(byAccount);
         }
+
+        const { data: kyc } = await api.get("/kyc/status");
+        setKycStatus(kyc.status);
 
         const { data: deposits } = await api.get("/check-deposits/");
         const pending: Record<string, number> = {};
@@ -307,6 +311,16 @@ export default function DashboardPage() {
             )}>
               Account Status: {user?.is_active ? "Active" : "Frozen"}
             </span>
+            {/* Hidden until a submission exists: admin-opened accounts never need one */}
+            {kycStatus !== "unverified" && (
+              <Link href="/kyc" className={cn(
+                "inline-flex items-center gap-1 ml-2 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2",
+                kycStatus === "approved" ? "bg-green-500/15 text-green-400" : kycStatus === "rejected" ? "bg-rose-500/15 text-rose-400" : "bg-yellow-500/15 text-yellow-400",
+              )}>
+                {kycStatus === "approved" && <CheckCircle className="h-3 w-3" />}
+                KYC: {kycStatus === "approved" ? "Verified" : kycStatus === "rejected" ? "Rejected" : "Under review"}
+              </Link>
+            )}
             <h1 className="text-xl sm:text-2xl font-bold text-white">
               {greeting}, {user?.full_name?.split(" ")[0] || user?.email}
             </h1>
@@ -367,6 +381,17 @@ export default function DashboardPage() {
                   )}
                 </div>
               </div>
+
+              {accounts.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {accounts.map((a) => (
+                    <div key={a.id} className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5">
+                      <p className="text-sky-300 text-[10px] uppercase tracking-wider font-bold">{a.account_type} account</p>
+                      <p className="font-mono font-bold text-base tracking-wider text-white">{a.account_number}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="h-px bg-white/10 my-6" />
 

@@ -28,6 +28,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ChatWidget from "./ChatWidget";
 import GoogleTranslate from "./GoogleTranslate";
+import ThemeToggle from "./ThemeToggle";
 import Logo from "@/components/layout/Logo";
 
 type NavChild = { name: string; href: string };
@@ -132,7 +133,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const debitPct = total > 0 ? ((expenses / total) * 100).toFixed(2) : "0.00";
 
   return (
-    <div className="h-screen bg-[#0d0d1a] flex flex-col overflow-hidden">
+    <div data-surface="app" className="h-screen bg-[#0d0d1a] flex flex-col overflow-hidden">
       {/* Top bar — logo, profile/logout (nav lives in the sidebar at xl+) */}
       <header className="bg-white border-b border-gray-200 shadow-sm shrink-0 z-40">
         <div className="flex items-center gap-2 px-4 lg:px-8 py-3">
@@ -142,6 +143,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
           <div className="ml-auto flex items-center gap-3">
             <GoogleTranslate />
+            <ThemeToggle />
 
             <div className="hidden sm:block w-px h-8 bg-gray-200" />
 
@@ -201,7 +203,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Mobile / tablet nav panel */}
         {sidebarOpen && (
-          <div className="xl:hidden border-t border-gray-200 bg-[#0a0a17] px-4 py-3 space-y-0.5 max-h-[70vh] overflow-y-auto">
+          <div data-keep className="xl:hidden border-t border-gray-200 bg-[#0a0a17] px-4 py-3 space-y-0.5 max-h-[70vh] overflow-y-auto">
             {NAV.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href && !item.children;
@@ -257,7 +259,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       <div className="flex flex-1 min-h-0">
         {/* Sidebar nav — large screens only */}
-        <aside className="hidden xl:flex xl:flex-col w-64 shrink-0 bg-[#0a0a17] border-r border-white/[0.07] overflow-y-auto">
+        <aside data-keep className="hidden xl:flex xl:flex-col w-64 shrink-0 bg-[#0a0a17] border-r border-white/[0.07] overflow-y-auto">
           <p className="px-5 pt-5 pb-2 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Menu</p>
           <nav className="flex-1 px-3 pb-4 space-y-0.5">
             {NAV.map((item) => {
