@@ -201,7 +201,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {/* Mobile / tablet nav panel */}
         {sidebarOpen && (
-          <div className="xl:hidden border-t border-gray-200 px-4 py-3 space-y-0.5 max-h-[70vh] overflow-y-auto">
+          <div className="xl:hidden border-t border-gray-200 bg-[#0a0a17] px-4 py-3 space-y-0.5 max-h-[70vh] overflow-y-auto">
             {NAV.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href && !item.children;
@@ -213,34 +213,34 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   {hasChildren ? (
                     <button
                       onClick={() => toggle(item.name)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-[#0E3DAA] transition"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-white/[0.07] hover:text-white transition"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-gray-400" />
+                      <Icon className="h-4 w-4 shrink-0 text-slate-500" />
                       <span className="flex-1 text-left font-medium">{item.name}</span>
-                      <ChevronDown className={`h-3.5 w-3.5 text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                   ) : (
                     <Link
                       href={item.href}
                       onClick={() => setSidebarOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                        active ? "bg-[#0E3DAA] text-white shadow-md shadow-blue-900/20" : "text-gray-600 hover:bg-gray-100 hover:text-[#0E3DAA]"
+                        active ? "bg-[#0E3DAA] text-white shadow-md shadow-blue-900/20" : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
                       }`}
                     >
-                      <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-gray-400"}`} />
+                      <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-500"}`} />
                       <span className="flex-1">{item.name}</span>
                     </Link>
                   )}
 
                   {hasChildren && isOpen && (
-                    <div className="ml-7 mt-0.5 space-y-0.5 border-l border-gray-200 pl-3">
+                    <div className="ml-7 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
                       {item.children!.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
                           onClick={() => setSidebarOpen(false)}
                           className={`block px-2 py-2 rounded-lg text-sm transition ${
-                            pathname === child.href ? "text-[#0E3DAA] font-semibold" : "text-gray-500 hover:text-[#0E3DAA] hover:bg-gray-50"
+                            pathname === child.href ? "text-white font-semibold" : "text-slate-400 hover:text-white hover:bg-white/[0.07]"
                           }`}
                         >
                           {child.name}
@@ -257,8 +257,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       <div className="flex flex-1 min-h-0">
         {/* Sidebar nav — large screens only */}
-        <aside className="hidden xl:flex xl:flex-col w-64 shrink-0 bg-white border-r border-gray-200 overflow-y-auto">
-          <p className="px-5 pt-5 pb-2 text-[11px] font-bold text-gray-400 uppercase tracking-widest">Menu</p>
+        <aside className="hidden xl:flex xl:flex-col w-64 shrink-0 bg-[#0a0a17] border-r border-white/[0.07] overflow-y-auto">
+          <p className="px-5 pt-5 pb-2 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Menu</p>
           <nav className="flex-1 px-3 pb-4 space-y-0.5">
             {NAV.map((item) => {
               const Icon = item.icon;
@@ -271,33 +271,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   {hasChildren ? (
                     <button
                       onClick={() => toggle(item.name)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-100 hover:text-[#0E3DAA] transition"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-white/[0.07] hover:text-white transition"
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-gray-400" />
+                      <Icon className="h-4 w-4 shrink-0 text-slate-500" />
                       <span className="flex-1 text-left font-medium">{item.name}</span>
-                      <ChevronDown className={`h-3.5 w-3.5 text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                   ) : (
                     <Link
                       href={item.href}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-                        active ? "bg-[#0E3DAA] text-white shadow-md shadow-blue-900/20" : "text-gray-600 hover:bg-gray-100 hover:text-[#0E3DAA]"
+                        active ? "bg-[#0E3DAA] text-white shadow-md shadow-blue-900/20" : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
                       }`}
                     >
-                      <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-gray-400"}`} />
+                      <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-slate-500"}`} />
                       <span className="flex-1">{item.name}</span>
                     </Link>
                   )}
 
                   {hasChildren && isOpen && (
-                    <div className="ml-7 mt-0.5 space-y-0.5 border-l border-gray-200 pl-3">
+                    <div className="ml-7 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
                       {item.children!.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
                           onClick={() => toggle(item.name)}
                           className={`block px-2 py-2 rounded-lg text-sm transition ${
-                            pathname === child.href ? "text-[#0E3DAA] font-semibold" : "text-gray-500 hover:text-[#0E3DAA] hover:bg-gray-50"
+                            pathname === child.href ? "text-white font-semibold" : "text-slate-400 hover:text-white hover:bg-white/[0.07]"
                           }`}
                         >
                           {child.name}
@@ -340,9 +340,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <span className="text-xs font-bold text-green-400">{incomePct}% ↑</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <TrendingDown className="h-3.5 w-3.5 text-red-400" />
+                  <TrendingDown className="h-3.5 w-3.5 text-rose-400" />
                   <span className="text-xs text-slate-400">Debits</span>
-                  <span className="text-xs font-bold text-red-400">{debitPct}% ↓</span>
+                  <span className="text-xs font-bold text-rose-400">{debitPct}% ↓</span>
                 </div>
               </div>
 

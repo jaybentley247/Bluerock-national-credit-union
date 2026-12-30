@@ -545,7 +545,7 @@ export default function DashboardPage() {
                     >
                       {/* Left: icon + info */}
                       <div className="flex items-start gap-3 min-w-0">
-                        <div className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5", isDebit ? "bg-red-500/15 text-red-400" : "bg-green-500/15 text-green-400")}>
+                        <div className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5", isDebit ? "bg-rose-500/15 text-rose-400" : "bg-green-500/15 text-green-400")}>
                           {isDebit ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownLeft className="h-4 w-4" />}
                         </div>
                         <div className="min-w-0">
@@ -562,7 +562,7 @@ export default function DashboardPage() {
 
                       {/* Right: amount + status */}
                       <div className="flex flex-col items-end gap-0.5 shrink-0 ml-2 sm:ml-4">
-                        <span className={cn("text-sm sm:text-lg font-bold", isDebit ? "text-red-400" : "text-green-400")}>
+                        <span className={cn("text-sm sm:text-lg font-bold", isDebit ? "text-rose-400" : "text-green-400")}>
                           {isDebit ? "-" : "+"}{t.amount.toLocaleString("en-US")}
                         </span>
                         <span className="text-slate-500 text-[10px] sm:text-xs">USD</span>
@@ -602,7 +602,7 @@ export default function DashboardPage() {
                   <svg viewBox="0 0 160 160" className="w-44 h-44">
                     <circle cx={cx} cy={cy} r={r} fill="none" stroke="#1a2740" strokeWidth="26" />
                     {expenses > 0 && (
-                      <circle cx={cx} cy={cy} r={r} fill="none" stroke="#f97316" strokeWidth="26"
+                      <circle cx={cx} cy={cy} r={r} fill="none" stroke="#f43f5e" strokeWidth="26"
                         strokeDasharray={`${debitArc} ${circ - debitArc}`}
                         strokeDashoffset={-creditArc}
                         transform={`rotate(-90 ${cx} ${cy})`} />
@@ -627,7 +627,7 @@ export default function DashboardPage() {
             {/* Legend */}
             <div className="flex items-center justify-center gap-6 mb-2">
               <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-green-500" /><span className="text-slate-400 text-xs">Credit</span></div>
-              <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-orange-500" /><span className="text-slate-400 text-xs">Debit</span></div>
+              <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-rose-500" /><span className="text-slate-400 text-xs">Debit</span></div>
             </div>
 
             {/* Mini stats — real inflow / outflow */}
@@ -644,7 +644,7 @@ export default function DashboardPage() {
                   <div className="w-2 h-2 bg-red-400 rounded-full" />
                   <span className="text-slate-400 text-xs">Expenses</span>
                 </div>
-                <span className="text-red-400 text-xs font-bold">{fmtCurrency(expenses)}</span>
+                <span className="text-rose-400 text-xs font-bold">{fmtCurrency(expenses)}</span>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex items-center justify-between">
@@ -835,13 +835,13 @@ export default function DashboardPage() {
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setSelectedTxn(null)}>
             <div className="bg-[#10102a] border border-white/[0.1] rounded-2xl shadow-2xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
               {/* Header */}
-              <div className={cn("rounded-t-2xl px-6 py-5 flex items-center justify-between", isDebit ? "bg-red-500/10 border-b border-red-500/20" : "bg-green-500/10 border-b border-green-500/20")}>
+              <div className={cn("rounded-t-2xl px-6 py-5 flex items-center justify-between", isDebit ? "bg-rose-500/10 border-b border-rose-500/20" : "bg-green-500/10 border-b border-green-500/20")}>
                 <div className="flex items-center gap-3">
-                  <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", isDebit ? "bg-red-500/20 text-red-400" : "bg-green-500/20 text-green-400")}>
+                  <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", isDebit ? "bg-rose-500/20 text-rose-400" : "bg-green-500/20 text-green-400")}>
                     {isDebit ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownLeft className="h-5 w-5" />}
                   </div>
                   <div>
-                    <p className={cn("text-lg font-bold", isDebit ? "text-red-400" : "text-green-400")}>{isDebit ? "Debit" : "Credit"}</p>
+                    <p className={cn("text-lg font-bold", isDebit ? "text-rose-400" : "text-green-400")}>{isDebit ? "Debit" : "Credit"}</p>
                     <p className="text-slate-400 text-xs">Transaction Details</p>
                   </div>
                 </div>
@@ -850,7 +850,7 @@ export default function DashboardPage() {
 
               {/* Amount */}
               <div className="px-6 py-5 border-b border-white/[0.07] text-center">
-                <p className={cn("text-4xl font-bold", isDebit ? "text-red-400" : "text-green-400")}>
+                <p className={cn("text-4xl font-bold", isDebit ? "text-rose-400" : "text-green-400")}>
                   {isDebit ? "-" : "+"}{fmtCurrency(t.amount)}
                 </p>
                 <div className="flex items-center justify-center gap-2 mt-2">

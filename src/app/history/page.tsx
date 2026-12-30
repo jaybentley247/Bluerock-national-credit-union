@@ -139,7 +139,7 @@ export default function HistoryPage() {
           </div>
           <div className="bg-[#10102a] border border-red-500/20 rounded-2xl p-4">
             <p className="text-slate-400 text-xs uppercase tracking-wider mb-1">Total Expenses</p>
-            <p className="text-red-400 text-xl font-bold">{fmtCurrency(totalExpenses)}</p>
+            <p className="text-rose-400 text-xl font-bold">{fmtCurrency(totalExpenses)}</p>
           </div>
         </div>
 
@@ -200,7 +200,7 @@ export default function HistoryPage() {
                   >
                     {/* Left */}
                     <div className="flex items-start gap-4 min-w-0">
-                      <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5", isDebit ? "bg-red-500/15 text-red-400" : "bg-green-500/15 text-green-400")}>
+                      <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5", isDebit ? "bg-rose-500/15 text-rose-400" : "bg-green-500/15 text-green-400")}>
                         {isDebit ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownLeft className="h-5 w-5" />}
                       </div>
                       <div className="min-w-0">
@@ -223,10 +223,10 @@ export default function HistoryPage() {
                     {/* Right */}
                     <div className="flex flex-col items-end gap-1 shrink-0 ml-4">
                       <div className="flex items-baseline gap-1.5">
-                        <span className={cn("text-xl font-bold", isDebit ? "text-red-400" : "text-green-400")}>
+                        <span className={cn("text-xl font-bold", isDebit ? "text-rose-400" : "text-green-400")}>
                           {isDebit ? "-" : "+"}{t.amount.toLocaleString("en-US")}
                         </span>
-                        <span className={cn("text-xs font-bold", isDebit ? "text-red-400" : "text-green-400")}>
+                        <span className={cn("text-xs font-bold", isDebit ? "text-rose-400" : "text-green-400")}>
                           {isDebit ? "Debit" : "Credit"}
                         </span>
                       </div>
@@ -265,13 +265,13 @@ export default function HistoryPage() {
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setSelectedTxn(null)}>
             <div className="bg-[#10102a] border border-white/[0.1] rounded-2xl shadow-2xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
               {/* Header */}
-              <div className={cn("rounded-t-2xl px-6 py-5 flex items-center justify-between", isDebit ? "bg-red-500/10 border-b border-red-500/20" : "bg-green-500/10 border-b border-green-500/20")}>
+              <div className={cn("rounded-t-2xl px-6 py-5 flex items-center justify-between", isDebit ? "bg-rose-500/10 border-b border-rose-500/20" : "bg-green-500/10 border-b border-green-500/20")}>
                 <div className="flex items-center gap-3">
-                  <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", isDebit ? "bg-red-500/20 text-red-400" : "bg-green-500/20 text-green-400")}>
+                  <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", isDebit ? "bg-rose-500/20 text-rose-400" : "bg-green-500/20 text-green-400")}>
                     {isDebit ? <ArrowUpRight className="h-5 w-5" /> : <ArrowDownLeft className="h-5 w-5" />}
                   </div>
                   <div>
-                    <p className={cn("text-lg font-bold", isDebit ? "text-red-400" : "text-green-400")}>{isDebit ? "Debit" : "Credit"}</p>
+                    <p className={cn("text-lg font-bold", isDebit ? "text-rose-400" : "text-green-400")}>{isDebit ? "Debit" : "Credit"}</p>
                     <p className="text-slate-400 text-xs">Transaction Details</p>
                   </div>
                 </div>
@@ -280,7 +280,7 @@ export default function HistoryPage() {
 
               {/* Amount */}
               <div className="px-6 py-5 border-b border-white/[0.07] text-center">
-                <p className={cn("text-4xl font-bold", isDebit ? "text-red-400" : "text-green-400")}>
+                <p className={cn("text-4xl font-bold", isDebit ? "text-rose-400" : "text-green-400")}>
                   {isDebit ? "-" : "+"}{fmtCurrency(t.amount)}
                 </p>
                 <div className="flex items-center justify-center gap-2 mt-2">
