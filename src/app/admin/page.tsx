@@ -27,6 +27,7 @@ const FUND_SCOPE_OPTIONS = [
   { value: "atm_withdrawal", label: "ATM Withdrawal" },
   { value: "check_deposit", label: "Check Deposit" },
   { value: "cashiers_check", label: "Cashier's Check" },
+  { value: "debit_card_payment", label: "Debit Card Payment" },
 ];
 
 interface Account { id: string; account_number: string; account_type: string; balance: number; currency: string; }
