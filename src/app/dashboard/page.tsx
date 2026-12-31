@@ -89,6 +89,7 @@ export default function DashboardPage() {
   const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
   const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
   const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null);
+  const [visibleCount, setVisibleCount] = useState(10);
   const [copied, setCopied] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
 
@@ -448,7 +449,7 @@ export default function DashboardPage() {
                 return (
                   <button
                     key={a.id}
-                    onClick={() => setSelectedAccountId(a.id)}
+                    onClick={() => { setSelectedAccountId(a.id); setVisibleCount(10); }}
                     className={cn(
                       "text-left bg-[#10102a] border rounded-2xl p-4 transition",
                       isSelected ? "border-[#0E3DAA] bg-blue-900/10" : "border-white/[0.07] hover:border-white/20",
@@ -559,7 +560,7 @@ export default function DashboardPage() {
               {isTransLoading ? (
                 [1,2,3].map((i) => <div key={i} className="h-24 mx-5 my-3 bg-white/[0.03] animate-pulse rounded-xl" />)
               ) : transactions.length > 0 ? (
-                transactions.slice(0, 10).map((t) => {
+                transactions.slice(0, visibleCount).map((t) => {
                   const isDebit = accounts.some((a) => a.id === t.sender_account_id);
                   const ref = t.reference ?? t.id.slice(0, 12).toUpperCase();
                   return (
@@ -606,6 +607,29 @@ export default function DashboardPage() {
                 </div>
               )}
             </div>
+
+            {!isTransLoading && transactions.length > 0 && (
+              <div className="px-6 py-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+                <p className="text-slate-500 text-xs">
+                  Showing {Math.min(visibleCount, transactions.length)} of {transactions.length}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {visibleCount > 10 && (
+                    <button type="button" onClick={() => setVisibleCount(10)} className="text-xs font-semibold text-slate-400 hover:text-white px-3 py-2 rounded-lg transition">
+                      Show less
+                    </button>
+                  )}
+                  {visibleCount < transactions.length && (
+                    <button type="button" onClick={() => setVisibleCount((n) => n + 10)} className="text-xs font-bold bg-[#0E3DAA] hover:bg-red-800 text-white px-4 py-2 rounded-lg transition">
+                      Show more
+                    </button>
+                  )}
+                  <Link href="/history" className="text-xs font-semibold text-red-400 hover:text-red-300 bg-red-500/10 px-3 py-2 rounded-lg">
+                    View full history
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Balance Flow — donut chart */}
